@@ -260,23 +260,23 @@ footer a{color:#d8d3ff;text-decoration:none;margin:0 8px;font-size:13px}
       <h2>Browse the SmartTools Hub Tool Collection</h2>
       <h3>Text tools and writing utilities</h3>
       <p>Use the word counter to count words, characters and sentences; the case converter to change uppercase and lowercase text; the extra spaces remover to tidy pasted text; the text reverser to reverse characters; the text to slug tool to create URL-friendly slugs; and the Lorem Ipsum generator to create placeholder copy for mockups and layouts.</p>
-      <div class="seo-links"><a href="#tools">Word Counter</a><a href="#tools">Case Converter</a><a href="#tools">Remove Extra Spaces</a><a href="#tools">Text Reverser</a><a href="#tools">Text to Slug</a><a href="#tools">Lorem Ipsum Generator</a></div>
+      <div class="seo-links"><a href="#word">Word Counter</a><a href="#case">Case Converter</a><a href="#spaces">Remove Extra Spaces</a><a href="#reverse">Text Reverser</a><a href="#slug">Text to Slug</a><a href="#lorem">Lorem Ipsum Generator</a></div>
 
       <h3>Free online calculators</h3>
       <p>Try the percentage calculator for percentage-of, percentage comparison and percentage-change calculations. Use the age calculator to calculate years, months and days between dates, the BMI calculator for an adult body mass index estimate, or the random number generator to choose a whole number between a minimum and maximum value.</p>
-      <div class="seo-links"><a href="#tools">Percentage Calculator</a><a href="#tools">Age Calculator</a><a href="#tools">BMI Calculator</a><a href="#tools">Random Number Generator</a></div>
+      <div class="seo-links"><a href="#percent">Percentage Calculator</a><a href="#age">Age Calculator</a><a href="#bmi">BMI Calculator</a><a href="#random">Random Number Generator</a></div>
 
       <h3>Measurement and temperature converters</h3>
       <p>Convert length measurements between meters, kilometers, centimeters, millimeters, miles, feet and inches. The temperature converter handles Celsius, Fahrenheit and Kelvin. These unit conversion tools are useful for study, travel, DIY projects and everyday calculations.</p>
-      <div class="seo-links"><a href="#tools">Length Unit Converter</a><a href="#tools">Temperature Converter</a></div>
+      <div class="seo-links"><a href="#unit">Length Unit Converter</a><a href="#temp">Temperature Converter</a></div>
 
       <h3>Password, QR code and productivity tools</h3>
       <p>Create a random password with selectable length and character groups, generate a UUID identifier, make a QR code from text or a website URL, and convert HEX color values into RGB. The password generator uses the browser's secure random number feature when supported. Do not enter confidential information into the QR code tool because it uses an external image service.</p>
-      <div class="seo-links"><a href="#tools">Password Generator</a><a href="#tools">UUID Generator</a><a href="#tools">QR Code Generator</a><a href="#tools">Color Converter</a></div>
+      <div class="seo-links"><a href="#password">Password Generator</a><a href="#uuid">UUID Generator</a><a href="#qr">QR Code Generator</a><a href="#color">Color Converter</a></div>
 
       <h3>Developer tools for JSON, URLs and Base64</h3>
       <p>Developers and students can format or minify JSON data, encode and decode URL components, convert text to and from Base64, and translate text to binary or binary to text. These simple online developer tools are designed for quick checks and everyday coding tasks. Avoid pasting passwords, API keys, tokens or private data into any online utility.</p>
-      <div class="seo-links"><a href="#tools">JSON Formatter</a><a href="#tools">URL Encoder and Decoder</a><a href="#tools">Base64 Converter</a><a href="#tools">Text to Binary Converter</a></div>
+      <div class="seo-links"><a href="#json">JSON Formatter</a><a href="#url">URL Encoder and Decoder</a><a href="#base64">Base64 Converter</a><a href="#binary">Text to Binary Converter</a></div>
 
       <h2>Designed for Mobile and Desktop Browsers</h2>
       <p>SmartTools Hub has a responsive layout for phones, tablets, laptops and desktop computers. Most calculations and text transformations run directly in your browser. An internet connection is needed to load the website, and the QR code generator also contacts its external QR image provider.</p>
@@ -865,6 +865,20 @@ $("exploreBtn").addEventListener("click",()=>{
 
 renderCategories();
 renderCards();
+
+// Allow direct links such as /#word or /#json to open the matching tool.
+function openToolFromHash(){
+ const id=decodeURIComponent(location.hash.slice(1)).toLowerCase();
+ if(tools.some(tool=>tool.id===id)){
+  openTool(id);
+ }else if(id && id!=="tools" && id!=="about"){
+  showHome();
+ }
+}
+window.addEventListener("hashchange",openToolFromHash);
+if(location.hash && location.hash!=="#tools" && location.hash!=="#about"){
+ openToolFromHash();
+}
 
 </script>
 </body>
